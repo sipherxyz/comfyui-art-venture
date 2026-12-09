@@ -102,7 +102,9 @@ class LaMaInpaint(LoadLaMaModel):
 
         device = gpu if device_mode != "CPU" else cpu
 
-        model = lama_model or self.load_model(self.model_name)
+        # load_model is also the LaMa Loader node's function, so it returns a
+        # tuple of outputs: unpack it when no model is connected.
+        model = lama_model if lama_model is not None else self.load_model(self.model_name)[0]
         model.to(device)
 
         try:
